@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App base styling */
+html,
+body,
+#__next {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 antialiased;
+}
+
+/* Pretty gradient border helper */
+.gradient-border {
+  position: relative;
+  border-radius: 1rem;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(99, 102, 241, .5), rgba(168, 85, 247, .5), rgba(236, 72, 153, .5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.gradient-border>.gradient-border-inner {
+  position: relative;
+  border-radius: inherit;
+}
+
+@media screen and (min-width: 992px) {
+  .header-class {
+    display: block;
+    width: 80%;
+    justify-self: center;
+  }
+}
